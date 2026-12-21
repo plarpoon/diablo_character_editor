@@ -32,6 +32,11 @@ output is `d1_edit.js` and `d1_edit.wasm`
 ## Usage
 
 ```
-./editor savefile.sv [output.json] [--create] [--multi] [--spawn] [--hellfire]
+./editor savefile.sv [output.json] [--create] [--multi] [--spawn] [--hellfire] [--max-durability]
 ```
+
+`--max-durability` sets the current and maximum durability of all equipped items
+that have durability to 255 (indestructible in DevilutionX). The save is edited in
+place and the saved game in progress is kept. Back up the save first and make sure
+the game is not running.
 

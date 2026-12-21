@@ -9,6 +9,7 @@
 #include <memory>
 
 #include "codec.h"
+#include "durability.h"
 #include "hero_json.h"
 #include "pack.h"
 #include "pfile.h"
@@ -24,7 +25,7 @@ using nlohmann::json;
 int main(int argc, char **argv) {
   if (argc < 2) {
     std::cerr << "Usage: " << argv[0]
-              << " <save file> [json file] [--create] [--multi] [--spawn] [--hellfire]\n";
+              << " <save file> [json file] [--create] [--multi] [--spawn] [--hellfire] [--max-durability]\n";
     return 1;
   }
 
@@ -35,6 +36,7 @@ int main(int argc, char **argv) {
   bool flagMulti = false;
   bool flagSpawn = false;
   bool flagHellfire = false;
+  bool flagMaxDurability = false;
 
   int argIndex = 2;
   if (argIndex < argc && argv[argIndex][0] != '-') {
@@ -50,6 +52,8 @@ int main(int argc, char **argv) {
       flagSpawn = true;
     else if (arg == "--hellfire")
       flagHellfire = true;
+    else if (arg == "--max-durability")
+      flagMaxDurability = true;
     else {
       std::cerr << "Unknown flag: " << arg << "\n";
       return 1;
@@ -66,6 +70,14 @@ int main(int argc, char **argv) {
   gbIsSpawn = flagSpawn;
   gbIsHellfire = flagHellfire || savePath.extension() == ".hsv";
   gbIsHellfireSaveGame = gbIsHellfire;
+
+  if (flagMaxDurability) {
+    if (createMode) {
+      std::cerr << "--max-durability cannot be combined with --create\n";
+      return 1;
+    }
+    return MaxEquippedDurability(savePath) ? 0 : 1;
+  }
 
   PlayerPack pack{};
   if (!createMode) {

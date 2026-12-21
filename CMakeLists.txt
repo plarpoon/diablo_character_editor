@@ -17,6 +17,7 @@ add_library(d1edit
     src/sha.cpp
     src/encrypt.cpp
     src/pfile.cpp
+    src/durability.cpp
     src/mpq/mpq_common.cpp
     src/mpq/mpq_reader.cpp
     src/mpq/mpq_writer.cpp
